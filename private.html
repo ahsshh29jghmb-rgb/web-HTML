@@ -1,0 +1,63 @@
+
+<!doctype html>
+<div class="card" role="region" aria-label="Bio card for Abdullah">
+<div class="left">
+<div class="name"><span class="dot" aria-hidden></span> Abdullah</div>
+<div class="muted">Second-year Computer Science — Minia University</div>
+
+
+<div class="sentence" id="sentenceBox">
+<!-- Default shows Arabic -->
+<div id="arabicText" class="line arabic">أنا عبدالله، طالب في السنة الثانية بكلية حاسبات ومعلومات – جامعة المنيا، أتعلم البرمجة وتطوير الويب بشغف.</div>
+<div id="englishText" class="line" style="display:none">I'm Abdullah, a second-year Computer Science student at Minia University, passionate about programming and web development.</div>
+</div>
+
+
+<div class="copy-note">اضغط على زر النسخ للحصول على السطر جاهز للاستخدام في مشروعك.</div>
+</div>
+
+
+<div class="lang-switch">
+<div style="display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:140px">
+<button class="btn" id="showAr">عرض بالعربي</button>
+<button class="btn" id="showEn">Show in English</button>
+<button class="btn" id="copyBtn">نسخ الجملة</button>
+</div>
+</div>
+</div>
+
+
+<script>
+const arabicText = document.getElementById('arabicText');
+const englishText = document.getElementById('englishText');
+const showAr = document.getElementById('showAr');
+const showEn = document.getElementById('showEn');
+const copyBtn = document.getElementById('copyBtn');
+
+
+showAr.addEventListener('click', ()=>{
+arabicText.style.display='block';
+englishText.style.display='none';
+});
+showEn.addEventListener('click', ()=>{
+arabicText.style.display='none';
+englishText.style.display='block';
+});
+
+
+copyBtn.addEventListener('click', async ()=>{
+const text = arabicText.style.display!=='none' ? arabicText.innerText : englishText.innerText;
+try{
+await navigator.clipboard.writeText(text);
+copyBtn.innerText = 'تم النسخ ✓';
+setTimeout(()=> copyBtn.innerText='نسخ الجملة',1500);
+}catch(e){
+// fallback
+const ta = document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+copyBtn.innerText = 'تم النسخ ✓';
+setTimeout(()=> copyBtn.innerText='نسخ الجملة',1500);
+}
+});
+</script>
+</body>
+</html>
